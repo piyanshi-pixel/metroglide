@@ -57,3 +57,40 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+
+
+---
+
+# MetroGlide Transit Management System
+
+## Project Overview
+
+MetroGlide is a web-based transit management application developed using Laravel and MySQL. It aims to support transit operations and commuter services through a centralised platform.
+
+## Development Environment
+
+- Framework: Laravel
+- Programming Language: PHP
+- Database: MySQL
+- Local Server: XAMPP
+- Code Editor: Visual Studio Code
+- Version Control: Git and GitHub
+
+## Git Collaboration Workflow
+
+The project uses Git and GitHub for version control and development collaboration.
+
+- `main`: Maintains the main project version.
+- Feature branches: Used to develop and manage individual changes.
+- Commits: Record modifications made to project files.
+- Pull Requests: Allow changes to be reviewed before merging into the main branch.
+
+## Local Project Setup
+
+1. Clone the repository.
+2. Install dependencies using Composer.
+3. Configure the database connection in the `.env` file.
+4. Run the required Laravel migrations.
+5. Start the local development server.
+
