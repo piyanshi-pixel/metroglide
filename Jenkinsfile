@@ -1,6 +1,9 @@
-
 pipeline {
     agent any
+
+    environment {
+        PATH+PHP = 'C:\\xampp\\php'
+    }
 
     stages {
         stage('Checkout') {
@@ -12,27 +15,33 @@ pipeline {
 
         stage('Verify PHP') {
             steps {
-                bat '"C:/xampp/php/php.exe" --version'
+                bat 'php --version'
+            }
+        }
+
+        stage('Verify Composer') {
+            steps {
+                bat 'composer --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat '"C:\\Users\\ptrus\\composer\\composer.bat" install --no-interaction --prefer-dist'
+                bat 'composer install --no-interaction --prefer-dist'
             }
         }
 
         stage('Prepare Laravel') {
             steps {
                 bat 'if not exist .env copy .env.example .env'
-                bat '"C:/xampp/php/php.exe" artisan key:generate'
-                bat '"C:/xampp/php/php.exe" artisan config:clear'
+                bat 'php artisan key:generate'
+                bat 'php artisan config:clear'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat '"C:/xampp/php/php.exe" artisan test'
+                bat 'php artisan test'
             }
         }
     }
