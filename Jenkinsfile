@@ -12,33 +12,33 @@ pipeline {
 
         stage('Verify PHP') {
             steps {
-                bat 'set "PATH=C:\\xampp\\php;%PATH%" && php --version'
+                bat 'set "PATH=C:\\php8.3ts;C:\\Users\\ptrus\\composer;%PATH%" && php --version'
             }
         }
 
         stage('Verify Composer') {
             steps {
-                bat 'set "PATH=C:\\xampp\\php;C:\\Users\\ptrus\\composer;%PATH%" && composer --version'
+                bat 'set "PATH=C:\\php8.3ts;C:\\Users\\ptrus\\composer;%PATH%" && composer --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat 'set "PATH=C:\\xampp\\php;C:\\Users\\ptrus\\composer;%PATH%" && composer install --no-interaction --prefer-dist'
+                bat 'set "PATH=C:\\php8.3ts;C:\\Users\\ptrus\\composer;%PATH%" && composer install --no-interaction --prefer-dist'
             }
         }
 
         stage('Prepare Laravel') {
             steps {
-                bat 'set "PATH=C:\\xampp\\php;%PATH%" && if not exist .env copy .env.example .env'
-                bat 'set "PATH=C:\\xampp\\php;%PATH%" && php artisan key:generate'
-                bat 'set "PATH=C:\\xampp\\php;%PATH%" && php artisan config:clear'
+                bat 'if not exist .env copy .env.example .env'
+                bat 'set "PATH=C:\\php8.3ts;%PATH%" && php artisan key:generate'
+                bat 'set "PATH=C:\\php8.3ts;%PATH%" && php artisan config:clear'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'set "PATH=C:\\xampp\\php;%PATH%" && php artisan test'
+                bat 'set "PATH=C:\\php8.3ts;%PATH%" && php artisan test'
             }
         }
     }
