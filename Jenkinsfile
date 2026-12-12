@@ -12,27 +12,27 @@ pipeline {
 
         stage('Verify PHP') {
             steps {
-                bat 'php --version'
+                bat '"C:/xampp/php/php.exe" --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat 'composer install --no-interaction --prefer-dist'
+                bat '"C:\\Users\\ptrus\\composer\\composer.bat" install --no-interaction --prefer-dist'
             }
         }
 
         stage('Prepare Laravel') {
             steps {
                 bat 'if not exist .env copy .env.example .env'
-                bat 'php artisan key:generate'
-                bat 'php artisan config:clear'
+                bat '"C:/xampp/php/php.exe" artisan key:generate'
+                bat '"C:/xampp/php/php.exe" artisan config:clear'
             }
         }
 
         stage('Run Tests') {
             steps {
-                bat 'php artisan test'
+                bat '"C:/xampp/php/php.exe" artisan test'
             }
         }
     }
